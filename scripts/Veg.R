@@ -149,3 +149,87 @@ ShrubsRhod_Plot_2023grouped<- ggplot(Shrubs_2023grouped, aes(x=type, y=Rhod_Cov)
 ShrubsRhod_Plot_2023grouped
 
 
+
+##LEAF WEIGHTS##
+
+weight<- read.csv("LeafWeights.csv")
+
+weight_plot <- weight %>%
+  mutate(
+    Fire_age = case_when(
+      Site %in% c("87", "SL85") ~ "1980s",
+      Site %in% c("NL12", "TK12", "HL12") ~ "2012",
+      Site %in% c("NL23", "VC23", "HL23") ~ "2023",
+      TRUE ~ NA_character_
+    )
+  )
+
+#bet
+weight_bet<- weight_plot %>%
+  filter(Species %in% "Bet")
+
+
+ggplot(weight_bet, aes(x = Fire_age, y = Weight..g., fill = Severity)) +
+  geom_boxplot(position = position_dodge(width = 0.8)) +
+  labs(
+    x = "Fire age",
+    y = "weight (g)",
+    fill = "Burn severity"
+  ) +
+  scale_fill_manual(
+    values = c(
+      "UB" = "grey70",
+      "MS" = "orange",
+      "HS" = "firebrick"
+    )
+  ) +
+  theme_classic() 
+
+
+#Sal
+
+
+weight_sal<- weight_plot %>%
+  filter(Species %in% "Sal")
+
+
+ggplot(weight_sal, aes(x = Fire_age, y = Weight..g., fill = Severity)) +
+  geom_boxplot(position = position_dodge(width = 0.8)) +
+  labs(
+    x = "Fire age",
+    y = "weight (g)",
+    fill = "Burn severity"
+  ) +
+  scale_fill_manual(
+    values = c(
+      "UB" = "grey70",
+      "MS" = "orange",
+      "HS" = "firebrick"
+    )
+  ) +
+  theme_classic() 
+
+
+#rhod
+
+weight_rhod<- weight_plot %>%
+  filter(Species %in% "Rhod")
+
+
+ggplot(weight_rhod, aes(x = Fire_age, y = Weight..g., fill = Severity)) +
+  geom_boxplot(position = position_dodge(width = 0.8)) +
+  labs(
+    x = "Fire age",
+    y = "weight (g)",
+    fill = "Burn severity"
+  ) +
+  scale_fill_manual(
+    values = c(
+      "UB" = "grey70",
+      "MS" = "orange",
+      "HS" = "firebrick"
+    )
+  ) +
+  theme_classic() 
+
+
