@@ -80,10 +80,32 @@ Soils_plot <- soils %>%
     )
   )
 
+Soils_plot <- Soils_plot %>%
+  mutate(
+    across(
+      c(TD_1, TD_2, TD_3),
+      ~ as.numeric(ifelse(.x %in% c("<100", "<120"), 120, .x))
+    ),
+    TD_mean = rowMeans(pick(TD_1, TD_2, TD_3), na.rm = TRUE)
+  )
 
+Soils_plot <-Soils_plot$TD_1[Soils_plot$TD_1%in% c("<100", "<120")] <- 120
+Soils_plot <-Soils_plot$TD_1[Soils_plot$TD_2%in% c("<100", "<120")] <- 120
+Soils_plot <-Soils_plot$TD_1[Soils_plot$TD_3%in% c("<100", "<120")] <- 120
+
+Soils_plot <- Soils_plot %>%
+  mutate(
+    across(c(TD_1, TD_2, TD_3), as.numeric),
+    TD_mean = rowMeans(
+      select(., TD_1, TD_2, TD_3),
+      na.rm = TRUE
+    )
+  )
 as.numeric(Soils_plot$TD_1)
 as.numeric(Soils_plot$TD_2)
 as.numeric(Soils_plot$TD_3)
+
+str(Soils_plot[c("TD_1", "TD_2", "TD_3")])
 
 Soils_plot <- Soils_plot %>%
   mutate(
@@ -93,11 +115,11 @@ Soils_plot <- Soils_plot %>%
     )
   )
 
-ggplot(Soils_plot, aes(x = Fire_age, y = ROL_mean, fill = Severity)) +
+ggplot(Soils_plot, aes(x = Fire_age, y = TD_mean, fill = Severity)) +
   geom_boxplot(position = position_dodge(width = 0.8)) +
   labs(
     x = "Fire age",
-    y = "ROL",
+    y = "Thaw Depth",
     fill = "Burn severity"
   ) +
   scale_fill_manual(
