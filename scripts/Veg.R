@@ -150,6 +150,205 @@ ShrubsRhod_Plot_2023grouped
 
 
 
+
+#SHRUB HEIGHTS!!!
+
+
+shrubs<- read.csv("Data/ShrubTraits.csv")
+
+
+
+Shrub_plot <- shrubs %>%
+  mutate(
+    Fire_age = case_when(
+      Site %in% c("87", "SL85") ~ "1980s",
+      Site %in% c("NL12", "TK12", "HL12") ~ "2012",
+      Site %in% c("NL23", "VC23", "HL23") ~ "2023",
+      TRUE ~ NA_character_
+    )
+  )
+
+
+#bet
+Shrub_plot_bet <- Shrub_plot %>%
+  mutate(
+    height_mean = rowMeans(
+      select(., Bet_H1, Bet_H2, Bet_H3),
+      na.rm = TRUE
+    )
+  )
+
+ggplot(Shrub_plot_bet, aes(x = Fire_age, y = height_mean, fill = Severity)) +
+  geom_boxplot(position = position_dodge(width = 0.8)) +
+  labs(
+    x = "Fire age",
+    y = "height (cm)",
+    fill = "Burn severity"
+  ) +
+  scale_fill_manual(
+    values = c(
+      "UB" = "grey70",
+      "MS" = "orange",
+      "HS" = "firebrick"
+    )
+  ) +
+  theme_classic() 
+
+
+#sal
+
+Shrub_plot <- Shrub_plot %>%
+  mutate(across(c(Sal_H1, Sal_H2, Sal_H3), as.numeric))
+Shrub_plot_sal <- Shrub_plot %>%
+  mutate(
+    height_mean = rowMeans(
+      select(., Sal_H1, Sal_H2, Sal_H3),
+      na.rm = TRUE
+    )
+  )
+
+ggplot(Shrub_plot_sal, aes(x = Fire_age, y = height_mean, fill = Severity)) +
+  geom_boxplot(position = position_dodge(width = 0.8)) +
+  labs(
+    x = "Fire age",
+    y = "height (cm)",
+    fill = "Burn severity"
+  ) +
+  scale_fill_manual(
+    values = c(
+      "UB" = "grey70",
+      "MS" = "orange",
+      "HS" = "firebrick"
+    )
+  ) +
+  theme_classic() 
+
+
+
+
+#rhod
+
+Shrub_plot <- Shrub_plot %>%
+  mutate(across(c(Rhod_H1, Rhod_H2, Rhod_H3), as.numeric))
+
+Shrub_plot_rhod <- Shrub_plot %>%
+  mutate(
+    height_mean = rowMeans(
+      select(., Rhod_H1, Rhod_H2, Rhod_H3),
+      na.rm = TRUE
+    )
+  )
+
+ggplot(Shrub_plot_rhod, aes(x = Fire_age, y = height_mean, fill = Severity)) +
+  geom_boxplot(position = position_dodge(width = 0.8)) +
+  labs(
+    x = "Fire age",
+    y = "height (cm)",
+    fill = "Burn severity"
+  ) +
+  scale_fill_manual(
+    values = c(
+      "UB" = "grey70",
+      "MS" = "orange",
+      "HS" = "firebrick"
+    )
+  ) +
+  theme_classic() 
+
+
+#STEM DIAMETERS
+
+Shrub_plot <- Shrub_plot %>%
+  mutate(across(c(Bet_D1, Bet_D2, Bet_D3), as.numeric))
+#bet
+Shrub_plot_bet <- Shrub_plot %>%
+  mutate(
+    diam_mean = rowMeans(
+      select(., Bet_D1, Bet_D2, Bet_D3),
+      na.rm = TRUE
+    )
+  )
+
+ggplot(Shrub_plot_bet, aes(x = Fire_age, y = diam_mean, fill = Severity)) +
+  geom_boxplot(position = position_dodge(width = 0.8)) +
+  labs(
+    x = "Fire age",
+    y = "diam (cm)",
+    fill = "Burn severity"
+  ) +
+  scale_fill_manual(
+    values = c(
+      "UB" = "grey70",
+      "MS" = "orange",
+      "HS" = "firebrick"
+    )
+  ) +
+  theme_classic() 
+
+
+#sal
+
+Shrub_plot <- Shrub_plot %>%
+  mutate(across(c(Sal_D1, Sal_D2, Sal_D3), as.numeric))
+#bet
+Shrub_plot_bet <- Shrub_plot %>%
+  mutate(
+    diam_mean = rowMeans(
+      select(., Sal_D1, Sal_D2, Sal_D3),
+      na.rm = TRUE
+    )
+  )
+
+ggplot(Shrub_plot_bet, aes(x = Fire_age, y = diam_mean, fill = Severity)) +
+  geom_boxplot(position = position_dodge(width = 0.8)) +
+  labs(
+    x = "Fire age",
+    y = "diam (cm)",
+    fill = "Burn severity"
+  ) +
+  scale_fill_manual(
+    values = c(
+      "UB" = "grey70",
+      "MS" = "orange",
+      "HS" = "firebrick"
+    )
+  ) +
+  theme_classic() 
+
+
+#rhod
+
+Shrub_plot <- Shrub_plot %>%
+  mutate(across(c(Rhod_D1, Rhod_D2, Rhod_D3), as.numeric))
+#bet
+Shrub_plot_bet <- Shrub_plot %>%
+  mutate(
+    diam_mean = rowMeans(
+      select(., Rhod_D1, Rhod_D2, Rhod_D3),
+      na.rm = TRUE
+    )
+  )
+
+ggplot(Shrub_plot_bet, aes(x = Fire_age, y = diam_mean, fill = Severity)) +
+  geom_boxplot(position = position_dodge(width = 0.8)) +
+  labs(
+    x = "Fire age",
+    y = "diam (cm)",
+    fill = "Burn severity"
+  ) +
+  scale_fill_manual(
+    values = c(
+      "UB" = "grey70",
+      "MS" = "orange",
+      "HS" = "firebrick"
+    )
+  ) +
+  theme_classic() 
+
+
+
+
+
 ##LEAF WEIGHTS##
 
 weight<- read.csv("LeafWeights.csv")
@@ -231,5 +430,10 @@ ggplot(weight_rhod, aes(x = Fire_age, y = Weight..g., fill = Severity)) +
     )
   ) +
   theme_classic() 
+
+
+
+
+
 
 
