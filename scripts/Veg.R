@@ -182,7 +182,7 @@ ggplot(Shrub_plot_bet, aes(x = Fire_age, y = height_mean, fill = Severity)) +
   geom_boxplot(position = position_dodge(width = 0.8)) +
   labs(
     x = "Fire age",
-    y = "height (cm)",
+    y = "betula height (cm)",
     fill = "Burn severity"
   ) +
   scale_fill_manual(
@@ -211,7 +211,7 @@ ggplot(Shrub_plot_sal, aes(x = Fire_age, y = height_mean, fill = Severity)) +
   geom_boxplot(position = position_dodge(width = 0.8)) +
   labs(
     x = "Fire age",
-    y = "height (cm)",
+    y = "salix height (cm)",
     fill = "Burn severity"
   ) +
   scale_fill_manual(
@@ -243,7 +243,7 @@ ggplot(Shrub_plot_rhod, aes(x = Fire_age, y = height_mean, fill = Severity)) +
   geom_boxplot(position = position_dodge(width = 0.8)) +
   labs(
     x = "Fire age",
-    y = "height (cm)",
+    y = "rhododendron height (cm)",
     fill = "Burn severity"
   ) +
   scale_fill_manual(
@@ -273,7 +273,7 @@ ggplot(Shrub_plot_bet, aes(x = Fire_age, y = diam_mean, fill = Severity)) +
   geom_boxplot(position = position_dodge(width = 0.8)) +
   labs(
     x = "Fire age",
-    y = "diam (cm)",
+    y = "betula diam (cm)",
     fill = "Burn severity"
   ) +
   scale_fill_manual(
@@ -303,7 +303,7 @@ ggplot(Shrub_plot_bet, aes(x = Fire_age, y = diam_mean, fill = Severity)) +
   geom_boxplot(position = position_dodge(width = 0.8)) +
   labs(
     x = "Fire age",
-    y = "diam (cm)",
+    y = "salix diam (cm)",
     fill = "Burn severity"
   ) +
   scale_fill_manual(
@@ -333,7 +333,7 @@ ggplot(Shrub_plot_bet, aes(x = Fire_age, y = diam_mean, fill = Severity)) +
   geom_boxplot(position = position_dodge(width = 0.8)) +
   labs(
     x = "Fire age",
-    y = "diam (cm)",
+    y = "rhododendron diam (cm)",
     fill = "Burn severity"
   ) +
   scale_fill_manual(
